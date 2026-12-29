@@ -19,6 +19,17 @@ footer{margin-top:30px;padding:30px 0;border-top:1px solid rgba(0,240,255,.24);b
 @keyframes sweep{0%,65%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
 @media(max-width:850px){.apps{grid-template-columns:1fr 1fr}.order-area{grid-template-columns:1fr}.hero{padding-top:75px}}@media(max-width:620px){.wrap{width:min(100% - 28px,1160px)}.nav{height:66px}.navlinks{display:none}.navbtn{padding:9px 12px;font-size:11px}.brand b{font-size:15px}.hero{padding:68px 14px 55px;margin-top:18px}h1{letter-spacing:-2px}.hero p{font-size:14px}.hero-actions{flex-direction:column;align-items:stretch;max-width:260px;margin:25px auto 0}.trust{gap:7px;margin-top:28px}.trust span{font-size:10px;padding:7px 9px}.section{padding:44px 0 48px}.apps,.steps{grid-template-columns:1fr}.app-banner{height:125px}.order-area>div{padding:17px}.section-head{margin-bottom:23px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+.social-links{display:flex;justify-content:center;flex-wrap:wrap;gap:13px;margin:22px auto 8px}
+.social-link{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:190px;padding:12px 20px;border:1px solid var(--cyan);background:linear-gradient(120deg,rgba(0,240,255,.12),rgba(255,43,214,.08));color:var(--cyan);font-weight:900;letter-spacing:1px;text-transform:uppercase;box-shadow:0 0 14px rgba(0,240,255,.18),inset 0 0 12px rgba(0,240,255,.05);transition:.22s;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.social-link.whatsapp{border-color:#25d366;color:#8dffb2;box-shadow:0 0 14px rgba(37,211,102,.18),inset 0 0 12px rgba(37,211,102,.05)}
+.social-link.facebook{border-color:var(--pink);color:#ff8be9;box-shadow:0 0 14px rgba(255,43,214,.18),inset 0 0 12px rgba(255,43,214,.05)}
+.social-link:hover{transform:translateY(-3px);background:rgba(0,240,255,.14);box-shadow:0 0 25px rgba(0,240,255,.35)}
+.social-link.whatsapp:hover{box-shadow:0 0 25px rgba(37,211,102,.35)}
+.social-link.facebook:hover{box-shadow:0 0 25px rgba(255,43,214,.35)}
+.social-heading{margin:18px 0 0;color:#a8c3d0;font-size:11px;letter-spacing:3px;font-weight:900}
+@media(max-width:480px){.social-link{width:100%;min-width:0}}
+
 </style>
 </head>
 <body>
@@ -82,7 +93,13 @@ footer{margin-top:30px;padding:30px 0;border-top:1px solid rgba(0,240,255,.24);b
 <div><h2>2. Submit your order</h2><p>Fill in your game details and attach a clear payment screenshot.</p><div class="field"><label>SELECTED PACKAGE</label><div id="selected" class="selected">Please choose a package above.</div></div><div class="field"><label for="uid">GAME UID / USER ID</label><input id="uid" autocomplete="off" placeholder="Enter your game UID" required></div><div class="field"><label for="payer">YOUR NAME (OPTIONAL)</label><input id="payer" autocomplete="name" placeholder="Enter your name"></div><div class="field"><label for="receipt">PAYMENT SCREENSHOT</label><input id="receipt" type="file" accept="image/*" required><div class="hint">Choose a clear screenshot showing your payment transaction.</div><img id="preview" class="preview" alt="Payment screenshot preview"></div><button class="btn submit" type="button" onclick="submitOrder()">Submit Order on WhatsApp ↗</button><p class="hint">WhatsApp will open with your order details. Attach the same payment screenshot in the chat before sending.</p></div></div>
 </section>
 </main>
-<footer><div class="wrap"><b>NEXUS COINS</b> · Game top-ups made simple<br><span>Prices are shown in Pakistani Rupees (PKR). Please confirm package details before payment.</span></div></footer>
+<footer><div class="wrap"><b>NEXUS COINS</b> · Game top-ups made simple
+<div class="social-heading">CONNECT WITH US</div>
+<div class="social-links">
+<a class="social-link facebook" href="https://www.facebook.com/nexuscoins.pk/" target="_blank" rel="noopener noreferrer">Facebook Page ↗</a>
+<a class="social-link whatsapp" href="https://wa.me/923148044979?s=t" target="_blank" rel="noopener noreferrer">WhatsApp Chat ↗</a>
+</div>
+<span>Prices are shown in Pakistani Rupees (PKR). Please confirm package details before payment.</span></div></footer>
 <script>
 let selected=null;
 function choose(app,pack,price){
